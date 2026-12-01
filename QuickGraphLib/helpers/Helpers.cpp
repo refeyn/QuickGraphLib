@@ -5,6 +5,7 @@
 
 #include <QAbstractTextDocumentLayout>
 #include <QFile>
+#include <QImage>
 #include <QMatrix4x4>
 #include <QPainter>
 #include <QPainterPath>
@@ -911,9 +912,9 @@ bool Helpers::exportToSvg(QQuickItem* item, QUrl path) {
 }
 
 /*!
-    \fn bool Helpers::exportToPng(QQuickItem* item, QUrl path, int dpi = 96 * 2)
+    \fn bool Helpers::exportToPng(QQuickItem* item, QUrl path, qreal dpi = 96 * 2)
 
-    Exports the graph in \a item to an PNG file at \a path with the resolution \a dpi. Returns a boolean indicating
+    Exports the graph in \a item to a PNG file at \a path with the resolution \a dpi. Returns a boolean indicating
     success.
 
     \note Only some QML elements are supported by this export method (e.g. \l {QtQuick::Rectangle} {Rectangle},
@@ -922,11 +923,11 @@ bool Helpers::exportToSvg(QQuickItem* item, QUrl path) {
 
     \sa Helpers::exportToSvg, Helpers::exportToPicture, {Exporting graphs}
 */
-bool Helpers::exportToPng(QQuickItem* item, QUrl path, int dpi /* = 96 * 2 */) {
+bool Helpers::exportToPng(QQuickItem* item, QUrl path, qreal dpi /* = 96 * 2 */) {
     /*!
-        \qmlmethod bool Helpers::exportToPng(Item obj, url path, int dpi = 96 * 2)
+        \qmlmethod bool Helpers::exportToPng(Item obj, url path, real dpi = 96 * 2)
 
-        Exports the graph in \a obj to an PNG file at \a path with the resolution \a dpi. Returns a boolean indicating
+        Exports the graph in \a obj to a PNG file at \a path with the resolution \a dpi. Returns a boolean indicating
         success.
 
         \note Only some QML elements are supported by this export method (e.g. \l {QtQuick::Rectangle} {Rectangle},
@@ -940,10 +941,17 @@ bool Helpers::exportToPng(QQuickItem* item, QUrl path, int dpi /* = 96 * 2 */) {
         return false;
     }
 
-    auto device = QPixmap(std::ceil(item->width() * dpi / 96), std::ceil(item->height() * dpi / 96));
+    const qreal scale = dpi / 96;
+    auto device = QImage(
+        std::ceil(item->width() * scale), std::ceil(item->height() * scale), QImage::Format_ARGB32_Premultiplied
+    );
     device.fill(Qt::GlobalColor::transparent);
-    device.setDevicePixelRatio(dpi / 96);
+    device.setDevicePixelRatio(scale);
     exportToPaintDevice(item, &device);
+    // Store the DPI information in the image
+    const int dotsPerMeter = qRound(dpi / 0.0254);
+    device.setDotsPerMeterX(dotsPerMeter);
+    device.setDotsPerMeterY(dotsPerMeter);
     return device.save(path.toLocalFile());
 }
 
