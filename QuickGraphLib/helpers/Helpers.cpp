@@ -948,6 +948,7 @@ bool Helpers::exportToPng(QQuickItem* item, QUrl path, qreal dpi /* = 96 * 2 */)
     device.fill(Qt::GlobalColor::transparent);
     device.setDevicePixelRatio(scale);
     exportToPaintDevice(item, &device);
+    // Store the DPI information in the image
     const int dotsPerMeter = qRound(dpi / 0.0254);
     device.setDotsPerMeterX(dotsPerMeter);
     device.setDotsPerMeterY(dotsPerMeter);
