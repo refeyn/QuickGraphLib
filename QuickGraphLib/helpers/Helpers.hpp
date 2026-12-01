@@ -37,6 +37,6 @@ class QGL_EXPORT Helpers : public QObject {
     Q_INVOKABLE static bool isInsidePolygon(QPointF point, QVariant points);
     Q_INVOKABLE static bool isInsideEllipse(QPointF point, QPointF center, qreal radiusX, qreal radiusY);
     Q_INVOKABLE static bool exportToSvg(QQuickItem* item, QUrl path);
-    Q_INVOKABLE static bool exportToPng(QQuickItem* item, QUrl path, int dpi = 96 * 2);
+    Q_INVOKABLE static bool exportToPng(QQuickItem* item, QUrl path, qreal dpi = 96 * 2);
     Q_INVOKABLE static QPicture exportToPicture(QQuickItem* item);
 };

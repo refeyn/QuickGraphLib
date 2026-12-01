@@ -912,7 +912,7 @@ bool Helpers::exportToSvg(QQuickItem* item, QUrl path) {
 }
 
 /*!
-    \fn bool Helpers::exportToPng(QQuickItem* item, QUrl path, int dpi = 96 * 2)
+    \fn bool Helpers::exportToPng(QQuickItem* item, QUrl path, qreal dpi = 96 * 2)
 
     Exports the graph in \a item to a PNG file at \a path with the resolution \a dpi. Returns a boolean indicating
     success.
@@ -923,9 +923,9 @@ bool Helpers::exportToSvg(QQuickItem* item, QUrl path) {
 
     \sa Helpers::exportToSvg, Helpers::exportToPicture, {Exporting graphs}
 */
-bool Helpers::exportToPng(QQuickItem* item, QUrl path, int dpi /* = 96 * 2 */) {
+bool Helpers::exportToPng(QQuickItem* item, QUrl path, qreal dpi /* = 96 * 2 */) {
     /*!
-        \qmlmethod bool Helpers::exportToPng(Item obj, url path, int dpi = 96 * 2)
+        \qmlmethod bool Helpers::exportToPng(Item obj, url path, real dpi = 96 * 2)
 
         Exports the graph in \a obj to a PNG file at \a path with the resolution \a dpi. Returns a boolean indicating
         success.
@@ -941,7 +941,7 @@ bool Helpers::exportToPng(QQuickItem* item, QUrl path, int dpi /* = 96 * 2 */) {
         return false;
     }
 
-    const qreal scale = dpi / 96.0;
+    const qreal scale = dpi / 96;
     auto device = QImage(
         std::ceil(item->width() * scale), std::ceil(item->height() * scale), QImage::Format_ARGB32_Premultiplied
     );
