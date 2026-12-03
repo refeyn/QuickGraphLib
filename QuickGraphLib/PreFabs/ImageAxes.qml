@@ -120,6 +120,7 @@ Item {
 
             QQL.Layout.fillHeight: true
             dataTransform: grapharea.dataTransform
+            decimalPoints: QuickGraphLib.Helpers.displayDecimalPoints(grapharea.viewRect.height, ticks)
             direction: QuickGraphLib.Axis.Direction.Left
             ticks: QuickGraphLib.Helpers.tickLocator(grapharea.effectiveViewRect.top, grapharea.effectiveViewRect.bottom, root.numYTicks)
         }
@@ -174,6 +175,7 @@ Item {
                         mat.translate(Qt.vector3d(0, -colormesh.min, 0));
                         return mat;
                     }
+                    decimalPoints: QuickGraphLib.Helpers.displayDecimalPoints(colormesh.max - colormesh.min, ticks)
                     direction: QuickGraphLib.Axis.Direction.Right
                     ticks: QuickGraphLib.Helpers.tickLocator(colormesh.min, colormesh.max, root.numColorbarTicks)
                 }
@@ -186,6 +188,7 @@ Item {
 
             QQL.Layout.fillWidth: true
             dataTransform: grapharea.dataTransform
+            decimalPoints: QuickGraphLib.Helpers.displayDecimalPoints(grapharea.viewRect.width, ticks)
             direction: QuickGraphLib.Axis.Direction.Bottom
             ticks: QuickGraphLib.Helpers.tickLocator(grapharea.effectiveViewRect.left, grapharea.effectiveViewRect.right, root.numXTicks)
         }

@@ -153,7 +153,7 @@ int Helpers::displayDecimalPoints(qreal axisRange, QList<qreal> ticks) {
     int decimals = 0;
     // Consider the overall axis range
     if (axisRange) {
-        decimals = std::max(decimals, 2 - static_cast<int>(std::floor(std::log10(axisRange))));
+        decimals = std::max(decimals, 2 - static_cast<int>(std::floor(std::log10(std::abs(axisRange)))));
     }
     if (ticks.size() >= 2) {
         std::sort(ticks.begin(), ticks.end());
