@@ -7,7 +7,7 @@ import QuickGraphLib as QuickGraphLib
 /*!
     \qmltype PolygonHandles
     \inqmlmodule QuickGraphLib.GraphItems
-    \inherits QtQuick::Item
+    \inherits Item
     \brief Interaction overlay for a polygon region of interest.
 
     PolygonHandles provides selection, body dragging and vertex handles for a closed list of points. It
