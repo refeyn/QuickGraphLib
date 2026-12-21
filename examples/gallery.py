@@ -13,6 +13,7 @@ import QuickGraphLib
 from examples import conway  # pylint: disable=unused-import
 
 if __name__ == "__main__":
+    print("Using Qt", QtCore.qVersion(), "and QGL", QuickGraphLib.__version__)
     QtQuickControls2.QQuickStyle.setStyle("Basic")
     QtQml.QQmlDebuggingEnabler.enableDebugging(True)
     app = QtGui.QGuiApplication(sys.argv)
