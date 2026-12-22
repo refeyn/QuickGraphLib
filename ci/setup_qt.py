@@ -40,7 +40,7 @@ subprocess.run(
         "install-qt",
         qt_platform,
         "desktop",
-        "6.11.3",
+        "6.12.1",
         qt_arch,
         "-O",
         "./qt",
